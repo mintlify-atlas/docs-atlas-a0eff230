@@ -1,5 +1,5 @@
 ---
-title: "ACLs: Listas de Control de Acceso en Cisco IOS"
+title: "ACLs Estándar y Extendidas: Control de Acceso en Cisco IOS"
 sidebarTitle: "ACLs"
 description: "Implementa ACLs estándar y extendidas en Cisco IOS para filtrar tráfico por IP, protocolo y puerto. Incluye ACLs con nombre y mejores prácticas."
 ---
@@ -153,7 +153,7 @@ Router(config)# interface vlan 30
 Router(config-if)# ip access-group wifi in
 ```
 
-> Solo se puede aplicar **una ACL por interfaz por dirección** (una `in` y una `out` como máximo por interfaz).
+<Note>Solo se puede aplicar **una ACL por interfaz por dirección** (una `in` y una `out` como máximo por interfaz).</Note>
 
 ---
 

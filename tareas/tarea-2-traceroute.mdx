@@ -66,14 +66,14 @@ La siguiente tabla resume los resultados de las trazas ejecutadas. La columna **
 | `whatsapp.com`                 | `2a03:2880:f202:d0:face:b00c:0:167`  | IPv6 | 8          | ~61 ms                | Misma infraestructura Meta (`tfbnw.net`) que Facebook |
 | `instagram.com`                | `2a03:2880:f32f:20:face:b00c:0:4420` | IPv6 | 8          | ~32 ms                | Nodos Meta en Bogotá: `bog2.tfbnw.net`                |
 | `microsoft.com`                | `2603:1061:14:70::1`            | IPv6  | 16             | ~101–136 ms           | Backbone Microsoft (`msn.net`, `2603:10b0:`)          |
-| `mintic.gov.co`                | `2800:490:4001:e800::2`         | IPv6  | 11             | ~97 ms                | Pasa por AS7195 (EMCALI/COL), termina en `!H`         |
+| `mintic.gov.co`                | `2800:490:4001:e800::2`         | IPv6  | 9              | ~97 ms                | Pasa por AS7195 (EMCALI/COL), termina en `!H`         |
 | `tiktok.com`                   | `181.54.161.107`                | IPv4  | 5              | ~29–71 ms             | Resuelve en red Claro Colombia (181.54.x.x)           |
 | `x.com` (Twitter)              | `172.66.0.227`                  | IPv4  | 7              | ~50 ms                | CDN Cloudflare; ruta corta de 7 saltos                |
 | `ucaldas.edu.co`               | `179.50.90.223`                 | IPv4  | 8+             | ~42 ms                | Pasa por AS7195 Bogotá; saltos finales filtrados      |
 | `uniandes.edu.co`              | `52.206.228.217`                | IPv4  | 6+             | —                     | Sale por Miami (Telia/AS3491); AWS en destino         |
 | `campus.ucaldas.edu.co`        | `129.213.190.88`                | IPv4  | 12+            | —                     | Oracle Cloud (OCI) vía NTT; backbone NTT (`gin.ntt.net`) |
 | `virtual.ucaldas.edu.co`       | `186.144.178.153`               | IPv4  | 5+             | —                     | Ruta corta, saltos filtrados a partir del 6           |
-| `univ-reunion.fr` (Francia/Reunión) | `194.199.73.55`            | IPv4  | 16+            | ~346–495 ms           | París → isla Reunión; latencia muy alta               |
+| `univ-reunion.fr` (Francia/Reunión) | `194.199.73.55`            | IPv4  | 16             | ~346–495 ms           | París → isla Reunión; latencia muy alta               |
 | `uow.edu.au` (Australia)       | `130.130.215.2`                 | IPv4  | 12+            | ~627 ms               | Backbone NTT → Londres → AARNET Australia             |
 | `ntc.net.np` (Nepal)           | `202.70.94.69`                  | IPv4  | 22             | ~435 ms               | Miami → Tokio → Singapur → Nepal (Telia)              |
 | `num.edu.mn` (Mongolia)        | `157.15.6.25`                   | IPv4  | 18+            | —                     | Miami → Dallas → LA → Tokio → Hong Kong → Mongolia   |
@@ -92,11 +92,11 @@ traceroute to google.com (2800:3f0:4005:41c::200e), 30 hops max, 80 byte packets
  3  2800:483:100:194::1 (2800:483:100:194::1)  43.862 ms  43.892 ms  43.872 ms
  4  2001:4860:1:1::2003 (2001:4860:1:1::2003)  49.688 ms  49.665 ms  49.648 ms
  5  2001:4860:1:1::2002 (2001:4860:1:1::2002)  49.541 ms  49.523 ms  49.594 ms
- 6  2800:3f0:8341:40::1 (2800:3f0:8341:40::1)  49.488 ms  2800:3f0:8342:c0::1 (2800:3f0:8342:c0::1)  88.897 ms  2800:3f0:8342:240::1 (2800:3f0:8342:240::1)  42.471 ms
- 7  2001:4860:0:1::5090 (2001:4860:0:1::5090)  44.420 ms  2001:4860:0:1::4d9a (2001:4860:0:1::4d9a)  41.144 ms  2001:4860:0:1::4d8a (2001:4860:0:1::4d8a)  41.278 ms
- 8  2001:4860:0:1::8838 (2001:4860:0:1::8838)  42.721 ms  2001:4860:0:1::658e (2001:4860:0:1::658e)  95.301 ms  95.285 ms
- 9  2001:4860:0:1::87fd (2001:4860:0:1::87fd)  42.453 ms  2001:4860:0:1::8803 (2001:4860:0:1::8803)  41.996 ms  2001:4860:0:1::881b (2001:4860:0:1::881b)  42.678 ms
-10  2800:3f0:4005:41c::200e (2800:3f0:4005:41c::200e)  41.124 ms  2001:4860:0:1::2b7 (2001:4860:0:1::2b7)  42.216 ms  41.358 ms
+ 6  2800:3f0:8341:40::1 (2800:3f0:8341:40::1)  49.488 ms 2800:3f0:8342:c0::1 (2800:3f0:8342:c0::1)  88.897 ms 2800:3f0:8342:240::1 (2800:3f0:8342:240::1)  42.471 ms
+ 7  2001:4860:0:1::5090 (2001:4860:0:1::5090)  44.420 ms 2001:4860:0:1::4d9a (2001:4860:0:1::4d9a)  41.144 ms 2001:4860:0:1::4d8a (2001:4860:0:1::4d8a)  41.278 ms
+ 8  2001:4860:0:1::8838 (2001:4860:0:1::8838)  42.721 ms 2001:4860:0:1::658e (2001:4860:0:1::658e)  95.301 ms  95.285 ms
+ 9  2001:4860:0:1::87fd (2001:4860:0:1::87fd)  42.453 ms 2001:4860:0:1::8803 (2001:4860:0:1::8803)  41.996 ms 2001:4860:0:1::881b (2001:4860:0:1::881b)  42.678 ms
+10  2800:3f0:4005:41c::200e (2800:3f0:4005:41c::200e)  41.124 ms 2001:4860:0:1::2b7 (2001:4860:0:1::2b7)  42.216 ms  41.358 ms
 ```
 
 **Lectura de la traza:**
@@ -188,10 +188,8 @@ Los prefijos reconocibles en las trazas:
 
 En saltos como el 6 de `google.com`, se observan **tres IPs distintas** respondiendo al mismo TTL:
 
-```
- 6  2800:3f0:8341:40::1   49.488 ms
-    2800:3f0:8342:c0::1   88.897 ms
-    2800:3f0:8342:240::1  42.471 ms
+```shell
+ 6  2800:3f0:8341:40::1 (2800:3f0:8341:40::1)  49.488 ms 2800:3f0:8342:c0::1 (2800:3f0:8342:c0::1)  88.897 ms 2800:3f0:8342:240::1 (2800:3f0:8342:240::1)  42.471 ms
 ```
 
 Esto es evidencia de **ECMP (Equal-Cost Multi-Path)**: múltiples rutas paralelas de igual costo. El traceroute envía tres sondas y cada una puede tomar un camino distinto. Las variaciones de latencia entre ellas (~42–89 ms) reflejan diferentes rutas físicas dentro de la red de Google.

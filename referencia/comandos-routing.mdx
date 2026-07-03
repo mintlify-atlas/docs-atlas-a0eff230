@@ -1,5 +1,5 @@
 ---
-title: "Comandos de Enrutamiento en Cisco IOS: Rutas Estáticas y Verificación"
+title: "Rutas Estáticas Cisco IOS: Configuración y Verificación"
 sidebarTitle: "Routing"
 description: "Configura rutas estáticas, rutas por defecto y verifica la tabla de enrutamiento en routers Cisco IOS. Ejemplos reales del curso 2026-1."
 ---
@@ -69,7 +69,7 @@ no ip route 10.0.0.0 255.255.255.254 10.0.0.1
 
 ### Salida real de `show ip route` — Práctica 1 (router RTY)
 
-```
+```shell
 Codes: C - connected, S - static, R - RIP, M - mobile, B - BGP
        D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
        N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
@@ -107,7 +107,7 @@ show running-config | include ip route ! Ver rutas en la configuración activa
 
 Ejemplo real de `show running-config | include ip route` (Práctica 1):
 
-```
+```shell
 ip route 192.169.1.128 255.255.255.192 10.0.0.1
 ip route 192.169.1.224 255.255.255.240 10.0.0.1
 ```
