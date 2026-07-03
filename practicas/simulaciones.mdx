@@ -1,0 +1,103 @@
+---
+title: "Archivos de Simulación Packet Tracer del Curso"
+sidebarTitle: "Simulaciones"
+description: "Índice de todos los archivos .pkt y .pka del curso 2026-1: simulaciones de clase, actividades del profesor y topologías para practicar."
+---
+
+El repositorio del curso incluye una colección de archivos de simulación para Cisco Packet Tracer organizados en la carpeta `Packet-Tracer/`. Encontrará topologías de las sesiones de clase, materiales provistos por el profesor (incluyendo actividades evaluadas `.pka`) y archivos de referencia para las prácticas. A continuación se describe cada archivo, su ubicación dentro del repositorio y su propósito.
+
+<Note>
+  Los archivos con extensión `.pka` son **actividades evaluadas** de Packet Tracer. Pueden requerir credenciales o contraseñas proporcionadas por el instructor para acceder al modo de edición o para ver la solución. Consulte al profesor antes de abrirlos si no cuenta con las credenciales.
+</Note>
+
+---
+
+## Simulaciones de Clase
+
+Archivos generados durante las sesiones de clase para ilustrar los temas vistos en cada fecha.
+
+| Archivo               | Ruta en el repositorio                          | Descripción                                           |
+|-----------------------|-------------------------------------------------|-------------------------------------------------------|
+| `clase-10-02-2026.pkt` | `Packet-Tracer/clase-10-02-2026.pkt`           | Simulación de la sesión de clase del **10 de febrero de 2026**. |
+| `simulacion-1.pkt`    | `Packet-Tracer/clase-26-02-2026/simulacion-1.pkt` | Simulación de la sesión de clase del **26 de febrero de 2026**. |
+
+---
+
+## Materiales del Profesor
+
+Archivos provistos por el docente como referencia, ejercicios de práctica y actividades evaluadas.
+
+### Topologías de referencia (`.pkt`)
+
+| Archivo                              | Ruta en el repositorio                                                          | Descripción                                                         |
+|--------------------------------------|---------------------------------------------------------------------------------|---------------------------------------------------------------------|
+| `1-Interconexion-Redes.pkt`          | `Packet-Tracer/from-teacher/1-Interconexion-Redes.pkt`                          | Topología de interconexión de redes. Complementa los temas de enrutamiento estático y subnetting. |
+| `RED EJEMPLO.pkt`                    | `Packet-Tracer/from-teacher/simulaciones/RED EJEMPLO.pkt`                       | Red de ejemplo usada en las clases de Listas de Control de Acceso (ACLs). |
+| `VLANs - Configuración y conectividad.pkt` | `Packet-Tracer/from-teacher/simulaciones/VLANs - Configuración y conectividad.pkt` | Topología de práctica para la configuración y verificación de VLANs en switches Cisco. |
+
+### Actividades evaluadas (`.pka`)
+
+| Archivo                                                        | Ruta en el repositorio                                                                                           | Descripción                                                                        |
+|----------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
+| `SantiagoRiveraMarin-Conectividad IPv4 - configuracion 01.pka` | `Packet-Tracer/from-teacher/simulaciones/SantiagoRiveraMarin-Conectividad IPv4 - configuracion 01.pka`          | Actividad de conectividad IPv4 con instrucciones y calificación automática. Requiere credenciales del instructor. |
+| `VLANs - configuración y conectividad.pka`                     | `Packet-Tracer/from-teacher/simulaciones/VLANs - configuración y conectividad.pka`                               | Actividad evaluada de configuración y conectividad de VLANs. Requiere credenciales del instructor.                |
+
+---
+
+## Cómo usar los archivos
+
+<Steps>
+  <Step title="Clonar o descargar el repositorio">
+    Clone el repositorio del curso con Git o descárguelo como archivo ZIP desde la plataforma del curso:
+
+    ```shell
+    git clone https://github.com/tutosrive/redes-de-datos-2026-1.git
+    ```
+
+    Si descarga el ZIP, extráigalo en una carpeta de fácil acceso en su computadora.
+  </Step>
+
+  <Step title="Navegar a la carpeta Packet-Tracer">
+    Dentro del repositorio descargado, abra la carpeta `Packet-Tracer/`. Encontrará los archivos de clase directamente en esa carpeta y los materiales del profesor en `Packet-Tracer/from-teacher/` y `Packet-Tracer/from-teacher/simulaciones/`.
+  </Step>
+
+  <Step title="Abrir un archivo .pkt">
+    Para abrir un archivo de topología (`.pkt`):
+
+    - **Doble clic**: si Packet Tracer está instalado y asociado a la extensión `.pkt`, basta con hacer doble clic sobre el archivo en el explorador de archivos.
+    - **Desde Packet Tracer**: abra Packet Tracer, vaya a **File → Open** y navegue hasta el archivo.
+
+    El archivo se cargará con la topología lista para explorar y modificar.
+  </Step>
+
+  <Step title="Abrir un archivo .pka">
+    Los archivos de actividad (`.pka`) se abren de la misma forma que los `.pkt`. Al abrirse, mostrará una ventana con las **instrucciones de la actividad** en el panel derecho y un porcentaje de avance.
+
+    Si el archivo está protegido con contraseña de instructor, Packet Tracer le pedirá la clave para acceder a la solución. Comuníquese con el docente para obtenerla si es necesario.
+  </Step>
+</Steps>
+
+<Tip>
+  Consulte la página de referencia del repositorio para ver el listado completo de archivos descargables del curso.
+</Tip>
+
+---
+
+## Recursos relacionados
+
+<CardGroup cols={2}>
+  <Card
+    title="Guía de Cisco Packet Tracer"
+    icon="network-wired"
+    href="/practicas/packet-tracer-guide"
+  >
+    Instalación, tipos de archivos, interfaz, modo simulación y consejos de uso de Packet Tracer para el curso.
+  </Card>
+  <Card
+    title="Práctica 1: Interconexión de Redes"
+    icon="router"
+    href="/practicas/practica-1"
+  >
+    Configura routers Cisco reales con interfaces FastEthernet y Serial, rutas estáticas y verificación de conectividad IPv4.
+  </Card>
+</CardGroup>

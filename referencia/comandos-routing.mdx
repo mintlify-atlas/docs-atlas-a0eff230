@@ -1,0 +1,113 @@
+---
+title: "Comandos de Enrutamiento en Cisco IOS: Rutas Estáticas y Verificación"
+sidebarTitle: "Routing"
+description: "Configura rutas estáticas, rutas por defecto y verifica la tabla de enrutamiento en routers Cisco IOS. Ejemplos reales del curso 2026-1."
+---
+
+El enrutamiento permite que un router reenvíe paquetes entre redes distintas. En el curso **Redes de Datos 2026-1** se trabaja principalmente con **enrutamiento estático**, en el cual el administrador define manualmente cada ruta. La tabla de enrutamiento se consulta con `show ip route` y muestra rutas conectadas directamente (`C`) y rutas estáticas configuradas (`S`).
+
+---
+
+## Rutas estáticas
+
+### Sintaxis general
+
+```shell
+ip route [red-destino] [máscara] [siguiente-salto | interfaz-salida]
+```
+
+### Ejemplos reales de la Práctica 1 (router RTY)
+
+```shell
+! Ruta hacia red 192.169.1.128/26 via siguiente salto 10.0.0.1
+ip route 192.169.1.128 255.255.255.192 10.0.0.1
+
+! Ruta hacia red 192.169.1.224/28 via siguiente salto 10.0.0.1
+ip route 192.169.1.224 255.255.255.240 10.0.0.1
+
+! Ruta hacia red 192.169.1.0/24 via interfaz de salida
+ip route 192.169.1.0 255.255.255.0 Serial0/1/0
+```
+
+---
+
+## Ruta por defecto
+
+La ruta por defecto (`0.0.0.0/0`) captura todo el tráfico que no coincide con ninguna otra ruta más específica. Es fundamental en topologías con acceso a Internet o a redes externas.
+
+```shell
+! Sintaxis
+ip route 0.0.0.0 0.0.0.0 [siguiente-salto]
+
+! Ejemplo
+ip route 0.0.0.0 0.0.0.0 10.0.0.1
+```
+
+<Tip>
+En la tabla de enrutamiento, la ruta por defecto aparece marcada con `S*` (S de estática, * de candidata a ruta por defecto). La línea `Gateway of last resort is set to 10.0.0.1` confirma que está activa.
+</Tip>
+
+---
+
+## Eliminar rutas
+
+Para remover una ruta estática, agrega `no` al inicio del comando exacto con el que fue creada:
+
+```shell
+no ip route 192.169.1.128 255.255.255.192 10.0.0.1
+```
+
+Ejemplo real de la Práctica 1, donde se eliminó la ruta de prueba al bloque 10.0.0.0/31:
+
+```shell
+no ip route 10.0.0.0 255.255.255.254 10.0.0.1
+```
+
+---
+
+## Verificar la tabla de enrutamiento
+
+### Salida real de `show ip route` — Práctica 1 (router RTY)
+
+```
+Codes: C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+     192.169.4.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.169.4.0/25 is directly connected, FastEthernet0/0
+C       192.169.4.128/27 is directly connected, FastEthernet0/1
+     10.0.0.0/31 is subnetted, 1 subnets
+C       10.0.0.2 is directly connected, Serial0/1/0
+S    192.169.1.0/24 is directly connected, Serial0/1/0
+```
+
+---
+
+## Protocolos dinámicos
+
+Este curso se enfoca en **enrutamiento estático**. Los protocolos de enrutamiento dinámico como **RIP**, **OSPF** y **EIGRP** son temas avanzados que calculan rutas automáticamente mediante el intercambio de información entre routers vecinos. Sus códigos en la tabla de enrutamiento son `R`, `O` y `D` respectivamente.
+
+---
+
+## Comandos útiles de enrutamiento
+
+```shell
+show ip route                          ! Tabla completa de enrutamiento
+show ip route static                   ! Solo rutas estáticas
+show ip route connected                ! Solo rutas directamente conectadas
+show running-config | include ip route ! Ver rutas en la configuración activa
+```
+
+Ejemplo real de `show running-config | include ip route` (Práctica 1):
+
+```
+ip route 192.169.1.128 255.255.255.192 10.0.0.1
+ip route 192.169.1.224 255.255.255.240 10.0.0.1
+```

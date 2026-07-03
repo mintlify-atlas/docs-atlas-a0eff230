@@ -1,0 +1,73 @@
+---
+title: "Redes de Datos 2026-1: Curso de Redes UCaldas"
+sidebarTitle: "Introducción"
+description: "Explora los objetivos, estructura y recursos del curso Redes de Datos 2026-1 de la Universidad de Caldas, semestre 2026-1."
+---
+
+El curso **Redes de Datos 2026-1** de la Universidad de Caldas ofrece una formación práctica y teórica en los fundamentos de las redes de computadoras modernas. A lo largo del semestre, los estudiantes aprenderán a diseñar y segmentar redes IPv4 mediante subnetting, configurar VLANs para segmentar el tráfico de capa 2, implementar NAT para la traducción de direcciones y controlar el acceso a la red con Listas de Control de Acceso (ACLs). Todo el trabajo práctico se realiza en **Cisco Packet Tracer**, el simulador oficial de Cisco Networking Academy, donde cada concepto teórico se refuerza con simulaciones reales de topologías de red.
+
+<Note>
+  Este curso es impartido en la **Universidad de Caldas (UCaldas)** dentro del programa de ingeniería. Los materiales, guías de práctica y archivos de simulación que se documentan aquí corresponden al semestre **2026-1**.
+</Note>
+
+## Objetivos del Curso
+
+- **Dominar el subnetting IPv4**: Calcular subredes, máscaras de subred de longitud variable (VLSM) y rangos de direcciones para optimizar el uso del espacio de direccionamiento.
+- **Configurar VLANs y enrutamiento inter-VLAN**: Segmentar redes LAN mediante VLANs, asignar puertos de acceso y trunk, y habilitar la comunicación entre VLANs a través de un router o switch de capa 3.
+- **Implementar NAT (Network Address Translation)**: Comprender y configurar NAT estático, dinámico y PAT (Port Address Translation) para permitir que redes privadas accedan a redes externas.
+- **Aplicar Listas de Control de Acceso (ACLs)**: Diseñar e implementar ACLs estándar y extendidas para filtrar tráfico en función de protocolo, dirección IP origen y destino, con el objetivo de reforzar la seguridad de la red.
+- **Implementar enrutamiento estático y dinámico**: Configurar rutas estáticas y comprender los protocolos de enrutamiento para la interconexión de múltiples LANs a través de interfaces serial y FastEthernet.
+
+## Estructura del Repositorio
+
+El repositorio del curso está organizado en carpetas temáticas para facilitar el acceso a cada tipo de recurso:
+
+| Carpeta | Contenido |
+|---|---|
+| `teoria/` | PDFs de teoría del curso: fundamentos de ACLs, resúmenes de NAT, guía de VLANs y material del parcial 1 |
+| `Notas/` | Apuntes de clase en Markdown, incluyendo notas detalladas sobre ACLs (tipos estándar, extendidas y con nombre) |
+| `Practicas/` | Guías de prácticas en PDF junto con transcripts de sesiones reales de consola IOS (p. ej., `practica-1.txt`) |
+| `Packet-Tracer/` | Archivos de simulación `.pkt` y `.pka` organizados por fecha de clase y materiales del docente |
+| `Tareas/` | Resultados de tareas, incluyendo capturas de `traceroute` a dominios internacionales |
+| `Otros/` | Recursos complementarios: definiciones, diagramas de redundancia y comandos de referencia rápida |
+
+## Temas Principales
+
+<CardGroup cols={2}>
+  <Card
+    title="Fundamentos de Redes"
+    icon="network-wired"
+    href="/teoria/fundamentos-redes"
+  >
+    Modelo TCP/IP, direccionamiento IPv4, subnetting y VLSM. Base teórica para todos los temas del curso.
+  </Card>
+  <Card
+    title="VLANs"
+    icon="diagram-project"
+    href="/teoria/vlans"
+  >
+    Configuración y conectividad de VLANs en switches Cisco: puertos de acceso, enlaces trunk y enrutamiento inter-VLAN.
+  </Card>
+  <Card
+    title="NAT"
+    icon="arrow-right-arrow-left"
+    href="/teoria/nat"
+  >
+    Traducción de direcciones de red: NAT estático, dinámico y PAT. Esencial para la salida de redes privadas a Internet.
+  </Card>
+  <Card
+    title="ACLs"
+    icon="shield-halved"
+    href="/teoria/acls"
+  >
+    Listas de Control de Acceso estándar y extendidas para el filtrado de tráfico y la seguridad perimetral de la red.
+  </Card>
+</CardGroup>
+
+## Prerrequisitos
+
+Para aprovechar al máximo este curso se requiere lo siguiente:
+
+- **Cisco Packet Tracer 8.x o superior**: El simulador oficial de Cisco Networking Academy. Se descarga gratuitamente creando una cuenta en [netacad.com](https://www.netacad.com). Es la herramienta principal para abrir los archivos `.pkt` y `.pka` del repositorio.
+- **Conocimientos básicos del modelo TCP/IP**: Familiaridad con los conceptos de capas de red, direcciones IP, máscaras de subred y el funcionamiento general de routers y switches.
+- **No se requieren conocimientos de programación**: El curso se centra en la configuración de dispositivos de red mediante la CLI (Command Line Interface) de Cisco IOS, no en desarrollo de software.

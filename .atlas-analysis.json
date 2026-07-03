@@ -1,0 +1,88 @@
+{
+  "projectType": "general",
+  "projectName": "Redes de Datos 2026-1",
+  "projectDescription": "Repositorio académico del curso Redes de Datos 2026-1 de la Universidad de Caldas, con recursos de teoría, prácticas, laboratorios y tareas sobre redes modernas usando Cisco Packet Tracer.",
+  "theme": "maple",
+  "primaryColor": "#7c3cec",
+  "lightColor": "#bc97f4",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Inicio",
+        "groups": [
+          {
+            "group": "Introducción",
+            "pages": ["introduction", "quickstart"]
+          },
+          {
+            "group": "Teoría",
+            "pages": [
+              "teoria/fundamentos-redes",
+              "teoria/vlans",
+              "teoria/nat",
+              "teoria/acls"
+            ]
+          },
+          {
+            "group": "Prácticas y Laboratorios",
+            "pages": [
+              "practicas/practica-1",
+              "practicas/packet-tracer-guide",
+              "practicas/simulaciones"
+            ]
+          },
+          {
+            "group": "Tareas",
+            "pages": [
+              "tareas/tarea-2-traceroute"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Referencia",
+        "groups": [
+          {
+            "group": "Comandos Cisco IOS",
+            "pages": [
+              "referencia/comandos-basicos",
+              "referencia/comandos-interfaces",
+              "referencia/comandos-routing",
+              "referencia/comandos-vlans",
+              "referencia/comandos-acl",
+              "referencia/comandos-nat"
+            ]
+          },
+          {
+            "group": "Recursos",
+            "pages": [
+              "referencia/packet-tracer-archivos",
+              "referencia/glosario"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Teoría completa sobre VLANs, NAT y ACLs con ejemplos de configuración Cisco IOS",
+    "Prácticas de interconexión de redes con múltiples LANs en Packet Tracer",
+    "Laboratorios con logs reales de sesiones de configuración de routers Cisco",
+    "Simulaciones .pkt y .pka listas para abrir en Cisco Packet Tracer",
+    "Tareas de análisis de traceroute a destinos nacionales e internacionales",
+    "Referencia de comandos Cisco IOS organizados por categoría"
+  ],
+  "publicApiSurface": [
+    "access-list (standard/extended) — control de tráfico por ACLs",
+    "ip access-list standard/extended [nombre] — ACLs con nombre",
+    "ip nat inside/outside — configuración de NAT en interfaces",
+    "ip nat inside source — reglas de traducción de direcciones",
+    "vlan [id] — creación y configuración de VLANs",
+    "switchport mode access/trunk — configuración de puertos de switch",
+    "ip route [red] [máscara] [siguiente-salto] — rutas estáticas",
+    "show ip interface brief — estado de interfaces",
+    "show ip route — tabla de enrutamiento",
+    "ping / traceroute — herramientas de diagnóstico"
+  ]
+}

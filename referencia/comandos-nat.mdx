@@ -1,0 +1,91 @@
+---
+title: "Comandos de NAT en Cisco IOS: Estático, Dinámico y PAT"
+sidebarTitle: "NAT IOS"
+description: "Referencia de comandos para configurar NAT estático, dinámico y PAT (overload) en routers Cisco IOS, con verificación y depuración."
+---
+
+**NAT** (Network Address Translation) traduce direcciones IP privadas de la red interna en direcciones IP públicas para permitir la comunicación con redes externas como Internet. El router actúa como punto de traducción entre la red *inside* (interior) y la red *outside* (exterior). El curso cuenta con material teórico de apoyo: **NAT resumen.pdf**, **NAT\_super\_resumen.pdf** y **Nat - Chuleta de examen.pdf**, todos disponibles en el repositorio.
+
+---
+
+## Paso 1 — Marcar las interfaces
+
+Antes de configurar cualquier tipo de NAT, es obligatorio indicarle al router cuál interfaz es interior y cuál es exterior.
+
+```shell
+interface FastEthernet0/0
+ ip nat inside
+
+interface Serial0/1/0
+ ip nat outside
+```
+
+<Warning>
+Si no se marcan correctamente las interfaces con `ip nat inside` e `ip nat outside`, la traducción **no funcionará**, aunque el resto de la configuración sea correcta. Verifica siempre con `show ip interface [interfaz]` que los roles NAT estén asignados.
+</Warning>
+
+---
+
+## NAT Estático
+
+El NAT estático crea una asignación fija y permanente entre una dirección IP privada y una dirección IP pública. Se utiliza para servidores internos que deben ser accesibles desde el exterior con una IP pública específica.
+
+```shell
+ip nat inside source static 192.168.1.10 203.0.113.10
+```
+
+---
+
+## NAT Dinámico con pool
+
+El NAT dinámico asigna direcciones públicas de un rango (*pool*) a los hosts internos a medida que estos generan tráfico saliente. Cuando la sesión finaliza, la dirección regresa al pool.
+
+```shell
+! Definir el pool de direcciones públicas
+ip nat pool PUBLICO 203.0.113.1 203.0.113.10 netmask 255.255.255.0
+
+! Definir qué hosts internos serán traducidos
+access-list 1 permit 192.168.0.0 0.0.255.255
+
+! Asociar la ACL con el pool
+ip nat inside source list 1 pool PUBLICO
+```
+
+---
+
+## PAT — Port Address Translation (Overload)
+
+PAT es la variante más utilizada en el curso y en redes reales. Permite que **múltiples hosts internos** compartan una sola dirección IP pública (generalmente la de la interfaz WAN), diferenciándolos por número de puerto de origen.
+
+```shell
+! Definir qué hosts internos serán traducidos
+access-list 1 permit 192.168.0.0 0.0.255.255
+
+! Configurar PAT usando la dirección de la interfaz WAN
+ip nat inside source list 1 interface Serial0/1/0 overload
+```
+
+---
+
+## Verificación y depuración
+
+```shell
+show ip nat translations    ! Ver tabla de traducciones activas
+show ip nat statistics      ! Estadísticas globales de NAT
+clear ip nat translation *  ! Borrar todas las traducciones (útil en pruebas)
+debug ip nat                ! Modo de depuración en tiempo real
+```
+
+### Ejemplo de salida de `show ip nat translations`
+
+```
+Pro  Inside global      Inside local       Outside local    Outside global
+tcp  203.0.113.1:1025   192.168.1.10:1025  8.8.8.8:53       8.8.8.8:53
+```
+
+| Campo | Descripción |
+|---|---|
+| **Inside global** | Dirección pública vista desde el exterior |
+| **Inside local** | Dirección privada del host interno |
+| **Outside local** | Dirección del destino vista desde la red interna |
+| **Outside global** | Dirección real del destino en Internet |

@@ -1,0 +1,83 @@
+---
+title: "Comandos de VLANs en Cisco IOS: Switches y Routing"
+sidebarTitle: "VLANs IOS"
+description: "Referencia de comandos para crear VLANs, configurar puertos de acceso y trunk en switches Cisco, e implementar inter-VLAN routing con subinterfaces."
+---
+
+Las **VLANs** (Virtual Local Area Networks) permiten segmentar lógicamente una red física en múltiples dominios de broadcast independientes. En el curso se trabaja con switches Cisco para crear y asignar VLANs, y con routers para enrutar el tráfico entre ellas mediante la técnica **Router-on-a-Stick**. El archivo de práctica `VLANs - Configuración y conectividad.pkt` disponible en el repositorio del curso ilustra estas configuraciones.
+
+---
+
+## Crear y nombrar VLANs
+
+Las VLANs se crean desde el modo de configuración global del switch. Asignarles un nombre facilita su identificación.
+
+```shell
+vlan 10
+ name ADMIN
+vlan 20
+ name USUARIOS
+vlan 30
+ name WIFI
+```
+
+<Note>
+Los identificadores de VLAN usados en las notas del curso (archivo `ACLs.md`) son **vlan 10**, **vlan 20** y **vlan 30**, los mismos que aparecen en la simulación `RED EJEMPLO.pkt`. Estos IDs corresponden a los segmentos ADMIN, USUARIOS y WIFI respectivamente.
+</Note>
+
+---
+
+## Puertos de acceso
+
+Un puerto de acceso (*access port*) pertenece a una sola VLAN y conecta dispositivos finales (PCs, impresoras, teléfonos IP):
+
+```shell
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 10
+```
+
+---
+
+## Puerto trunk
+
+Un puerto trunk transporta tráfico de **múltiples VLANs** simultáneamente. Se utiliza en los enlaces entre switches y entre el switch y el router.
+
+```shell
+interface FastEthernet0/24
+ switchport mode trunk
+ switchport trunk encapsulation dot1q   ! Requerido en algunos modelos de switch
+ switchport trunk allowed vlan all
+```
+
+---
+
+## Verificación de VLANs
+
+```shell
+show vlan brief
+show interfaces trunk
+show interfaces FastEthernet0/1 switchport
+```
+
+---
+
+## Subinterfaces para Inter-VLAN Routing
+
+Para que un router enrute entre VLANs, la interfaz conectada al switch trunk debe dividirse en **subinterfaces lógicas**, una por cada VLAN. La interfaz física se activa sin dirección IP:
+
+```shell
+interface FastEthernet0/0
+ no ip address
+ no shutdown
+
+interface FastEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+
+interface FastEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+```
+
+El número de subinterfaz (`.10`, `.20`) no tiene que coincidir con el ID de VLAN, pero es una convención ampliamente adoptada que facilita la administración.

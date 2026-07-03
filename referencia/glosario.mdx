@@ -1,0 +1,297 @@
+---
+title: "Glosario de Redes de Datos: Términos Clave del Curso"
+sidebarTitle: "Glosario"
+description: "Definiciones de los términos y acrónimos más importantes del curso Redes de Datos 2026-1: protocolos, tecnologías, comandos y conceptos de red."
+---
+
+Este glosario reúne los términos, acrónimos y conceptos más importantes abordados a lo largo del curso **Redes de Datos 2026-1** de la Universidad de Caldas. Cubre desde fundamentos de direccionamiento IP hasta protocolos de enrutamiento, tecnologías de switching, traducción de direcciones y herramientas de simulación. Úsalo como referencia rápida durante el estudio, las prácticas y la preparación de los parciales.
+
+---
+
+## A
+
+<AccordionGroup>
+  <Accordion title="ACL (Access Control List)">
+    **Lista de control de acceso.** Conjunto de reglas aplicadas en una interfaz de router para permitir o denegar tráfico según criterios como IP origen, IP destino, protocolo o puerto. Existen dos tipos principales en Cisco IOS:
+
+    - **ACL estándar** (numeradas 1–99): filtran únicamente por IP de origen.
+    - **ACL extendida** (numeradas 100–199): filtran por IP de origen, IP de destino, protocolo y puerto.
+
+    Las ACLs se aplican en una interfaz en dirección `in` (entrante) u `out` (saliente) y se procesan de arriba hacia abajo; la primera regla que coincide se ejecuta. Al final de toda ACL existe una regla implícita `deny any` que bloquea todo el tráfico no explícitamente permitido.
+  </Accordion>
+
+  <Accordion title="AS (Autonomous System)">
+    **Sistema autónomo.** Conjunto de redes IP bajo el control de una sola organización que presenta una política de enrutamiento común hacia Internet. Cada AS se identifica con un número único (ASN). Los protocolos de enrutamiento se clasifican según operen dentro de un mismo AS (IGP: OSPF, EIGRP, RIP) o entre diferentes AS (EGP: BGP).
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## C
+
+<AccordionGroup>
+  <Accordion title="CIDR (Classless Inter-Domain Routing)">
+    **Enrutamiento entre dominios sin clases.** Notación que expresa una dirección IP junto con su máscara de subred como un prefijo numérico usando la barra `/`. Por ejemplo, `192.168.0.0/24` indica que los primeros 24 bits identifican la red y los 8 restantes identifican los hosts. CIDR reemplazó el esquema de clases fijas (A, B, C) y permite un uso mucho más eficiente del espacio de direcciones IPv4.
+  </Accordion>
+
+  <Accordion title="CLI (Command Line Interface)">
+    **Interfaz de línea de comandos** de Cisco IOS. Es la herramienta principal para configurar dispositivos de red Cisco (routers y switches) mediante comandos de texto. Presenta varios modos jerárquicos:
+
+    - **Modo usuario** (`>`): solo permite comandos de visualización básicos.
+    - **Modo privilegiado** (`#`): acceso completo de lectura y ejecución.
+    - **Modo de configuración global** (`(config)#`): para modificar la configuración del dispositivo.
+    - **Modos de configuración específicos**: interfaz `(config-if)#`, línea `(config-line)#`, router `(config-router)#`, entre otros.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## D
+
+<AccordionGroup>
+  <Accordion title="DCE (Data Communications Equipment)">
+    **Equipo de comunicación de datos.** En un enlace serial punto a punto, el extremo DCE es responsable de proveer la señal de reloj (`clock rate`) que sincroniza la transmisión. En Cisco IOS, el lado DCE se configura con el comando `clock rate <velocidad>` en la interfaz serial. En Packet Tracer, los cables seriales DCE/DTE se identifican por el extremo con el símbolo de reloj.
+  </Accordion>
+
+  <Accordion title="DHCP (Dynamic Host Configuration Protocol)">
+    **Protocolo de configuración dinámica de host.** Protocolo de la capa de aplicación que asigna automáticamente parámetros de red a los hosts: dirección IP, máscara de subred, puerta de enlace predeterminada y servidor DNS. Funciona mediante el proceso DORA: Discover → Offer → Request → Acknowledge. En Cisco IOS, un router puede actuar como servidor DHCP con el comando `ip dhcp pool`.
+  </Accordion>
+
+  <Accordion title="DNS (Domain Name System)">
+    **Sistema de nombres de dominio.** Servicio de Internet que traduce nombres de host legibles por humanos (como `www.ucaldas.edu.co`) a direcciones IP numéricas (como `190.25.232.5`) y viceversa. Opera principalmente sobre UDP en el puerto 53. Es fundamental para la navegación web y el correo electrónico.
+  </Accordion>
+
+  <Accordion title="DTE (Data Terminal Equipment)">
+    **Equipo terminal de datos.** En un enlace serial punto a punto, el extremo DTE recibe la señal de reloj proporcionada por el DCE para sincronizar la transmisión de datos. El equipo del cliente (router del usuario) suele ser el DTE, mientras que el equipo del proveedor (CSU/DSU del ISP) actúa como DCE.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## E
+
+<AccordionGroup>
+  <Accordion title="EIGRP (Enhanced Interior Gateway Routing Protocol)">
+    **Protocolo de enrutamiento de puerta de enlace interior mejorado.** Protocolo de enrutamiento dinámico propietario de Cisco que combina características de los protocolos de vector de distancia y de estado de enlace. Utiliza el algoritmo DUAL (Diffusing Update Algorithm) para garantizar rutas libres de bucles. Es un protocolo IGP classless que soporta VLSM y CIDR, y se identifica por un número de sistema autónomo (AS) configurado con el comando `router eigrp <AS>`.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## I
+
+<AccordionGroup>
+  <Accordion title="ICMP (Internet Control Message Protocol)">
+    **Protocolo de mensajes de control de Internet.** Protocolo de la capa de Internet (capa 3) utilizado para enviar mensajes de error y operacionales sobre el estado de la red. Es la base de herramientas de diagnóstico como:
+
+    - **ping**: envía mensajes ICMP Echo Request y espera Echo Reply para verificar conectividad.
+    - **traceroute / tracert**: usa mensajes ICMP con TTL incremental para descubrir la ruta hacia un destino.
+  </Accordion>
+
+  <Accordion title="IOS (Internetwork Operating System)">
+    **Sistema operativo de interconexión de redes.** Sistema operativo propietario de Cisco que se ejecuta en la mayoría de sus routers y switches. Proporciona la CLI para la configuración, administración y monitoreo de los dispositivos. Los archivos de configuración en IOS se dividen en `running-config` (configuración activa en RAM) y `startup-config` (configuración guardada en NVRAM).
+  </Accordion>
+
+  <Accordion title="ISP (Internet Service Provider)">
+    **Proveedor de servicios de Internet.** Empresa u organización que ofrece acceso a Internet a usuarios finales y organizaciones. Los ISP poseen infraestructura de red (routers de core, enlaces de fibra óptica, etc.) y asignan bloques de direcciones IP públicas a sus clientes. En las topologías del curso, el ISP suele representarse como la nube o el router de borde que conecta la red interna con Internet.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## L
+
+<AccordionGroup>
+  <Accordion title="LAN (Local Area Network)">
+    **Red de área local.** Red de comunicaciones que cubre un área geográfica limitada, como una oficina, un piso o un edificio. Se caracteriza por altas velocidades de transmisión (100 Mbps a 10 Gbps) y baja latencia. Las LANs modernas se construyen principalmente con switches Ethernet y se pueden segmentar lógicamente mediante VLANs.
+  </Accordion>
+
+  <Accordion title="LACNIC">
+    **Latin America and Caribbean Network Information Centre.** Organismo regional de Internet responsable de la asignación y administración de recursos de numeración de Internet (direcciones IPv4, IPv6 y números de AS) en América Latina y el Caribe. El prefijo IPv6 asignado a la región por IANA es `2800::/12`. Es uno de los cinco RIR (Registros Regionales de Internet) a nivel mundial.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## N
+
+<AccordionGroup>
+  <Accordion title="NAT (Network Address Translation)">
+    **Traducción de direcciones de red.** Mecanismo que permite que uno o varios hosts con direcciones IP privadas (RFC 1918) se comuniquen con Internet usando una o pocas direcciones IP públicas. El router con NAT habilitado traduce las IPs privadas de origen a la(s) IP(s) pública(s) al salir, y revierte la traducción en el tráfico de retorno. Existen tres variantes principales:
+
+    - **NAT estático**: mapeo fijo uno a uno entre una IP privada y una IP pública.
+    - **NAT dinámico**: mapeo dinámico de IPs privadas a un pool de IPs públicas.
+    - **PAT / NAT con sobrecarga**: múltiples IPs privadas comparten una sola IP pública usando números de puerto distintos.
+  </Accordion>
+
+  <Accordion title="NIC (Networking Academy)">
+    **Cisco Networking Academy.** Plataforma educativa gratuita de Cisco que ofrece cursos de redes, ciberseguridad y programación. Es el portal oficial para descargar **Cisco Packet Tracer** de forma gratuita, previo registro con una cuenta NetAcad. URL: [netacad.com](https://www.netacad.com/).
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## O
+
+<AccordionGroup>
+  <Accordion title="OSPF (Open Shortest Path First)">
+    **Primero la ruta más corta abierta.** Protocolo de enrutamiento de estado de enlace (link-state) estándar (RFC 2328) clasificado como IGP. Utiliza el algoritmo de Dijkstra (SPF) para calcular la ruta de menor costo hacia cada destino. Es un protocolo classless que soporta VLSM y CIDR. Se organiza en áreas (la Área 0 o backbone es obligatoria) y se configura con el comando `router ospf <ID de proceso>`.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## P
+
+<AccordionGroup>
+  <Accordion title="PAT (Port Address Translation)">
+    **Traducción de direcciones de puerto.** Variante de NAT que utiliza los números de puerto de la capa de transporte (TCP/UDP) para diferenciar las sesiones de múltiples hosts privados que comparten una única dirección IP pública. También se conoce como **NAT con sobrecarga** (`ip nat inside source list ... interface ... overload` en Cisco IOS). Es la forma más común de NAT en redes domésticas y corporativas pequeñas.
+  </Accordion>
+
+  <Accordion title="PDU (Protocol Data Unit)">
+    **Unidad de datos de protocolo.** Nombre genérico para la unidad de información en cada capa del modelo OSI o TCP/IP:
+
+    | Capa | PDU |
+    |---|---|
+    | Aplicación / Transporte (segmento TCP) | Segmento / Datagrama |
+    | Red (capa 3) | Paquete |
+    | Enlace de datos (capa 2) | Trama (Frame) |
+    | Física (capa 1) | Bits |
+
+    En Cisco Packet Tracer, el modo simulación permite inspeccionar las PDUs en cada dispositivo y capa.
+  </Accordion>
+
+  <Accordion title="PKT / PKA">
+    **Extensiones de archivos de Cisco Packet Tracer.**
+
+    - **`.pkt`**: archivo de topología abierta. Contiene la red diseñada y se puede explorar, modificar y guardar libremente.
+    - **`.pka`**: archivo de actividad evaluada (*Packet Tracer Activity*). Incluye instrucciones, criterios de calificación automática y puede estar protegido con contraseña. Al completar las tareas, Packet Tracer calcula un porcentaje de completitud.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## R
+
+<AccordionGroup>
+  <Accordion title="RFC 1918">
+    **Estándar que define los rangos de direcciones IP privadas.** Publicado por el IETF, establece los bloques de direcciones IPv4 reservados para uso en redes privadas (no enrutables en Internet público):
+
+    | Rango | Prefijo CIDR | Número de hosts |
+    |---|---|---|
+    | 10.0.0.0 – 10.255.255.255 | 10.0.0.0/8 | ~16,7 millones |
+    | 172.16.0.0 – 172.31.255.255 | 172.16.0.0/12 | ~1 millón |
+    | 192.168.0.0 – 192.168.255.255 | 192.168.0.0/16 | ~65.000 |
+
+    Estas direcciones se usan ampliamente en redes domésticas y corporativas junto con NAT para acceder a Internet.
+  </Accordion>
+
+  <Accordion title="RIP (Routing Information Protocol)">
+    **Protocolo de información de enrutamiento.** Protocolo de enrutamiento dinámico por vector de distancia. Usa el conteo de saltos (hops) como métrica, con un máximo de 15 saltos (16 = inalcanzable). Existen dos versiones:
+
+    - **RIPv1**: classful, sin soporte para VLSM ni CIDR.
+    - **RIPv2**: classless, soporta VLSM, CIDR y autenticación MD5.
+
+    Se configura con `router rip` en Cisco IOS. Por su limitado escalado, es más usado con fines didácticos que en producción.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## S
+
+<AccordionGroup>
+  <Accordion title="Subnet mask (Máscara de subred)">
+    **Máscara de subred.** Valor de 32 bits (en IPv4) que, aplicado con una operación AND a una dirección IP, permite determinar qué parte corresponde a la red y qué parte corresponde al host. Se expresa en notación decimal punteada (p. ej. `255.255.255.0`) o en notación CIDR (p. ej. `/24`). Una máscara `/24` significa que los primeros 24 bits son de red y los últimos 8 son de host, lo que permite 254 hosts utilizables.
+  </Accordion>
+
+  <Accordion title="Subneteo (Subnetting)">
+    **División en subredes.** Proceso de dividir una red IP en subredes más pequeñas tomando prestados bits de la parte de host para ampliar la parte de red. Permite:
+
+    - Organizar jerárquicamente el espacio de direcciones.
+    - Reducir el dominio de broadcast.
+    - Mejorar la seguridad y el rendimiento de la red.
+
+    Cuando se usan máscaras de longitud variable en distintas subredes de un mismo espacio, se denomina **VLSM**. Las herramientas de cálculo de subredes (como ipcalc o el modo simulación de Packet Tracer) son útiles para practicar.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## T
+
+<AccordionGroup>
+  <Accordion title="TCP/IP">
+    **Suite de protocolos de Internet.** Conjunto de protocolos que constituye la base de las comunicaciones en Internet y en la mayoría de las redes modernas. El modelo TCP/IP define cuatro capas:
+
+    | Capa | Función | Ejemplos de protocolos |
+    |---|---|---|
+    | Acceso a Red | Transmisión física y enlace | Ethernet, Wi-Fi |
+    | Internet | Direccionamiento y enrutamiento | IP, ICMP, ARP |
+    | Transporte | Control de flujo y fiabilidad | TCP, UDP |
+    | Aplicación | Servicios para el usuario final | HTTP, DNS, DHCP, FTP |
+  </Accordion>
+
+  <Accordion title="Traceroute / Tracert">
+    **Herramienta de diagnóstico de rutas.** Utilidad que descubre la ruta (secuencia de routers o saltos) entre un origen y un destino en la red. Funciona enviando paquetes con valores de TTL incrementales (1, 2, 3, …): cada router en el camino decrementa el TTL y, cuando llega a 0, responde con un mensaje ICMP "Time Exceeded", revelando su dirección IP y la latencia.
+
+    - En sistemas Unix/Linux/macOS: `traceroute`
+    - En Windows: `tracert`
+
+    En el curso se usó para analizar rutas hacia sitios como `ucaldas.edu.co`, `google.com` y otros destinos internacionales.
+  </Accordion>
+
+  <Accordion title="Trunk (Puerto trunk)">
+    **Puerto troncal.** Puerto de switch configurado para transportar tráfico de **múltiples VLANs** simultáneamente sobre un único enlace físico, utilizando el estándar de etiquetado **IEEE 802.1Q**. Cada trama lleva una etiqueta de 4 bytes que identifica a qué VLAN pertenece. Los puertos trunk se configuran en Cisco IOS con `switchport mode trunk` y son esenciales para la comunicación entre switches y entre switches y routers (Router-on-a-Stick).
+  </Accordion>
+
+  <Accordion title="TTL (Time to Live)">
+    **Tiempo de vida.** Campo de 8 bits en el encabezado IPv4 que limita la vida útil de un paquete en la red. Cada router que procesa el paquete decrementa el TTL en 1; cuando llega a 0, el paquete es descartado y se envía un mensaje ICMP "Time Exceeded" al origen. Esto evita que los paquetes circulen indefinidamente ante bucles de enrutamiento. La herramienta `traceroute` explota este mecanismo para mapear los saltos de una ruta.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## V
+
+<AccordionGroup>
+  <Accordion title="VLAN (Virtual Local Area Network)">
+    **Red de área local virtual.** Segmentación lógica de una red dentro de uno o más switches, independientemente de la topología física. Permite agrupar puertos en dominios de broadcast separados, mejorando la seguridad, el rendimiento y la administración. Las VLANs se identifican con un número (VID) del 1 al 4094. La comunicación entre VLANs distintas requiere un dispositivo de capa 3 (router o switch capa 3).
+
+    En Cisco IOS (switch):
+    ```
+    vlan 10
+     name ADMINISTRACION
+    interface fa0/1
+     switchport mode access
+     switchport access vlan 10
+    ```
+  </Accordion>
+
+  <Accordion title="VLSM (Variable Length Subnet Masking)">
+    **Máscara de subred de longitud variable.** Técnica que permite usar máscaras de subred de diferente longitud dentro de un mismo espacio de red mayor, asignando a cada subred exactamente el número de hosts que necesita. Esto optimiza el uso del espacio de direcciones IPv4 al evitar el desperdicio de IPs. VLSM requiere un protocolo de enrutamiento classless (como OSPF, EIGRP o RIPv2) que incluya la máscara en las actualizaciones de enrutamiento.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## W
+
+<AccordionGroup>
+  <Accordion title="WAN (Wide Area Network)">
+    **Red de área amplia.** Red de comunicaciones que conecta redes geográficamente dispersas (ciudades, países o continentes) mediante infraestructura de telecomunicaciones. Típicamente opera sobre tecnologías como enlaces seriales, MPLS, fibra óptica de larga distancia o conexiones satelitales. En las topologías del curso, los enlaces seriales entre routers con configuración DCE/DTE simulan conexiones WAN.
+  </Accordion>
+
+  <Accordion title="Wildcard mask">
+    **Máscara inversa o comodín.** Máscara de 32 bits usada en ACLs de Cisco IOS y en la configuración de OSPF para especificar rangos de direcciones IP. Es el complemento bit a bit de la máscara de subred:
+
+    - **Bit en 0**: el bit correspondiente de la IP **debe coincidir** con el patrón especificado.
+    - **Bit en 1**: el bit correspondiente de la IP **no importa** (se ignora).
+
+    Ejemplo: para la red `192.168.1.0/24`, la wildcard mask es `0.0.0.255`.  
+    Para verificar una IP exacta (host único): wildcard `0.0.0.0`.  
+    Para cualquier IP: wildcard `255.255.255.255`.
+
+    En Cisco IOS: `access-list 10 permit 192.168.1.0 0.0.0.255`
+  </Accordion>
+</AccordionGroup>

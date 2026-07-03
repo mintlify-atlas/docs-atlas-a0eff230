@@ -1,0 +1,85 @@
+---
+title: "Comandos Básicos de Cisco IOS: Navegación y Configuración"
+sidebarTitle: "Básicos"
+description: "Referencia de comandos Cisco IOS esenciales: modos de operación, hostname, contraseñas, show running-config y navegación entre modos."
+---
+
+El sistema operativo **Cisco IOS** (Internetwork Operating System) organiza sus funciones en una jerarquía de modos de operación. Cada modo tiene un indicador de línea (*prompt*) diferente y habilita distintos conjuntos de comandos. Los cuatro modos fundamentales del curso son: **EXEC de Usuario**, **EXEC Privilegiado**, **Configuración Global** y **Configuración de Interfaz**.
+
+---
+
+## Modos de la CLI
+
+| Prompt | Modo | Cómo ingresar |
+|---|---|---|
+| `Router>` | EXEC de Usuario | Modo predeterminado al conectar |
+| `Router#` | EXEC Privilegiado | Escribir `enable` desde EXEC de usuario |
+| `Router(config)#` | Configuración Global | Escribir `configure terminal` desde EXEC privilegiado |
+| `Router(config-if)#` | Configuración de Interfaz | Escribir `interface [tipo][slot/puerto]` desde configuración global |
+
+---
+
+## Comandos de navegación
+
+```shell
+enable              ! Entrar a modo privilegiado
+configure terminal  ! Entrar a configuración global
+exit                ! Volver al modo anterior
+end                 ! Volver a modo privilegiado desde cualquier nivel
+do [comando]        ! Ejecutar comando EXEC desde modo config
+```
+
+<Tip>
+Desde cualquier modo de configuración puedes ejecutar comandos EXEC (como `show`) anteponiendo `do`. Por ejemplo: `do show ip interface brief`. Esto fue utilizado frecuentemente en la Práctica 1 del curso.
+</Tip>
+
+---
+
+## Configuración inicial
+
+Estos comandos establecen la identidad y seguridad básica del dispositivo. El hostname `RTY` proviene directamente de la Práctica 1 del curso.
+
+```shell
+hostname RTY
+no ip domain-lookup
+enable secret cisco123
+line console 0
+ password cisco
+ login
+line vty 0 4
+ password cisco
+ login
+service password-encryption
+```
+
+---
+
+## Comandos show esenciales
+
+| Comando | Descripción |
+|---|---|
+| `show version` | Versión del IOS, tiempo de actividad (*uptime*), memoria |
+| `show running-config` | Configuración activa cargada en RAM (también: `show run`) |
+| `show startup-config` | Configuración guardada en NVRAM (se carga al reiniciar) |
+| `show ip interface brief` | Estado resumido de todas las interfaces |
+| `show cdp neighbors` | Dispositivos Cisco directamente conectados |
+
+---
+
+## Guardar la configuración
+
+La configuración activa reside en RAM y se **pierde** al apagar el equipo si no se guarda en NVRAM.
+
+```shell
+copy running-config startup-config
+! Alternativa equivalente:
+write memory
+```
+
+<Tip>
+Puedes escribir `?` después de cualquier comando parcial para obtener ayuda contextual sobre las opciones disponibles. Por ejemplo: `show ?` o `no cl?`.
+</Tip>
+
+<Tip>
+Presiona la tecla **TAB** para autocompletar comandos. Cisco IOS también acepta abreviaciones no ambiguas: `conf t` en lugar de `configure terminal`, `sh ip int br` en lugar de `show ip interface brief`.
+</Tip>

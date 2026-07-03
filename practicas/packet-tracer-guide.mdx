@@ -1,0 +1,140 @@
+---
+title: "Guía de Cisco Packet Tracer para el Curso"
+sidebarTitle: "Packet Tracer"
+description: "Cómo instalar y usar Cisco Packet Tracer, abrir los archivos del curso, navegar la interfaz y usar el modo simulación para analizar tráfico de red."
+---
+
+**Cisco Packet Tracer** es un simulador de redes gratuito desarrollado por Cisco Systems y distribuido a través de la plataforma **Cisco Networking Academy (NetAcad)**. Permite diseñar, configurar y depurar topologías de red virtuales con routers, switches, PCs, servidores y cables, sin necesitar hardware físico. En el curso de Redes de Datos 2026-1 de la Universidad de Caldas, Packet Tracer es la herramienta principal para las actividades de simulación, las prácticas del profesor y las actividades evaluadas.
+
+---
+
+## Instalación
+
+<Steps>
+  <Step title="Visitar el sitio de Cisco Networking Academy">
+    Abra su navegador y vaya a [netacad.com](https://www.netacad.com). Esta es la plataforma oficial desde la cual Cisco distribuye Packet Tracer de forma gratuita.
+  </Step>
+
+  <Step title="Crear una cuenta gratuita">
+    Haga clic en **Sign up** (Registrarse) y cree una cuenta de Cisco Networking Academy. Solo necesita un correo electrónico válido. Si ya tiene cuenta de CiscoU o CCO, puede iniciar sesión directamente.
+  </Step>
+
+  <Step title="Descargar Packet Tracer 8.x">
+    Una vez autenticado, navegue a la sección **Resources → Download Packet Tracer** (o busque "Packet Tracer" en el catálogo de cursos gratuitos). Seleccione la versión **8.x** correspondiente a su sistema operativo: Windows (64-bit), macOS o Linux (Ubuntu/Debian).
+  </Step>
+
+  <Step title="Instalar y lanzar la aplicación">
+    Ejecute el instalador descargado y siga el asistente de instalación. Al abrir Packet Tracer por primera vez, le solicitará autenticarse con su cuenta de NetAcad. Inicie sesión para activar la aplicación. A partir de ahí, la aplicación funciona normalmente aunque no tenga conexión a internet.
+  </Step>
+</Steps>
+
+---
+
+## Tipos de archivos del curso
+
+El repositorio del curso contiene dos tipos de archivos de Packet Tracer con comportamientos distintos:
+
+| Extensión | Nombre               | Descripción                                                                                                                                              |
+|-----------|----------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `.pkt`    | Topology File        | Archivo de topología libre. Se abre directamente haciendo doble clic. Puede editarse, guardarse y compartirse sin restricciones.                          |
+| `.pka`    | Activity File        | Archivo de actividad con instrucciones del instructor, objetivos evaluados y sistema de calificación automática. Puede requerir contraseña del profesor.  |
+
+<Warning>
+  Los archivos `.pka` registran cada intento de completar la actividad. Si abre un `.pka` e introduce comandos incorrectos, esos intentos quedan registrados y pueden afectar la puntuación. Lea las instrucciones de la actividad antes de comenzar a configurar.
+
+  Los archivos `.pkt` se guardan automáticamente en el estado actual cada vez que los cierra. Los cambios que realice en una copia local no afectan el archivo original del repositorio.
+</Warning>
+
+---
+
+## Interfaz principal de Packet Tracer
+
+Al abrir la aplicación verá el espacio de trabajo principal dividido en varias zonas:
+
+- **Área de trabajo lógica**: vista central donde se arrastran y conectan dispositivos. Es la vista que se usa para diseñar y verificar topologías.
+- **Vista física** (Physical View): representa el entorno físico (ciudades, edificios, racks). Se accede desde las pestañas en la parte superior izquierda.
+- **Panel de dispositivos** (Device Panel): barra inferior izquierda con categorías de equipos (routers, switches, PCs, cables, etc.). Seleccione una categoría y luego arrastre el dispositivo al área de trabajo.
+- **Barra de herramientas de conexiones**: dentro del panel de dispositivos, la categoría de **cables** (rayo) permite elegir el tipo de conexión: cobre directo, cruzado, serial DCE, serial DTE, fibra, consola, etc.
+- **Barra de herramientas superior**: incluye herramientas para seleccionar, eliminar, agregar PDU simple, agregar PDU compleja, anotar y navegar.
+
+---
+
+## Modo Simulación vs. Tiempo Real
+
+Packet Tracer ofrece dos modos de operación accesibles desde el **botón inferior derecho** de la ventana (junto al reloj):
+
+| Modo               | Descripción                                                                                                                                 |
+|--------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| **Tiempo Real** (Realtime) | Las operaciones ocurren inmediatamente, igual que en una red real. Los pings y configuraciones tienen efecto instantáneo. Es el modo por defecto. |
+| **Simulación** (Simulation) | El tiempo se congela. Puede capturar y analizar cada paquete paso a paso. Útil para entender cómo viajan los datos capa por capa.            |
+
+### Cómo usar el Modo Simulación
+
+1. Haga clic en el botón **Simulation** (o presione `Shift+S`) en la esquina inferior derecha.
+2. En el panel de simulación que aparece a la derecha, puede filtrar los protocolos que desea observar (ICMP, ARP, TCP, etc.).
+3. Agregue un paquete de prueba con la herramienta **Add Simple PDU** (sobre de correo) haciendo clic en el origen y luego en el destino.
+4. Use el botón **Play** para avanzar automáticamente o **Forward** para avanzar un paso a la vez.
+5. Haga clic sobre cualquier sobre animado en el área de trabajo para ver los detalles de las cabeceras en cada capa del modelo OSI.
+
+---
+
+## Consejos de uso
+
+<AccordionGroup>
+  <Accordion title="¿Cómo accedo a la CLI de un router o switch?">
+    Haga clic sobre el dispositivo en el área de trabajo para abrir su ventana de propiedades. Seleccione la pestaña **CLI**. Verá el prompt de Cisco IOS exactamente igual que en un equipo real. Puede escribir todos los comandos del curso (`enable`, `configure terminal`, `show ip interface brief`, etc.).
+
+    También puede acceder a la interfaz gráfica de configuración desde la pestaña **Config**, aunque para el curso se recomienda siempre usar la CLI.
+  </Accordion>
+
+  <Accordion title="¿Cómo agrego un cable serial entre dos routers?">
+    1. En el **Panel de dispositivos**, haga clic en la categoría de **cables** (icono de rayo).
+    2. Seleccione **Serial DCE** (el extremo con el símbolo de reloj — este lado proveerá la señal de clock) o **Serial DTE**.
+    3. Haga clic en el primer router y seleccione el puerto serial disponible (p. ej. `Serial0/0/0`).
+    4. Haga clic en el segundo router y seleccione su puerto serial.
+    5. El cable aparecerá en rojo hasta que ambas interfaces estén configuradas con IP y `no shutdown`.
+
+    Recuerde: el router conectado al extremo **DCE** del cable debe tener configurado `clock rate` en esa interfaz.
+  </Accordion>
+
+  <Accordion title="¿Cómo verifico la conectividad entre dos hosts?">
+    Tiene dos opciones:
+
+    **Opción 1 — Add Simple PDU**: seleccione la herramienta del sobre (barra superior) y haga clic en el host origen y luego en el destino. Packet Tracer enviará un ping y mostrará el resultado (éxito o fallo) junto al icono del sobre.
+
+    **Opción 2 — Terminal del PC**: haga clic en el PC, vaya a la pestaña **Desktop** y abra **Command Prompt**. Desde allí puede ejecutar:
+
+    ```
+    ping 192.169.4.1
+    tracert 10.0.0.1
+    ipconfig
+    ```
+
+    Este método es el más similar a la práctica real y permite ver la salida completa del ping.
+  </Accordion>
+
+  <Accordion title="¿Por qué mi enlace serial aparece en rojo?">
+    Un enlace serial en rojo indica que la capa física o la capa de protocolo está caída. Las causas más frecuentes son:
+
+    1. **Falta `clock rate` en el lado DCE**: el router conectado al extremo DCE del cable serial debe tener configurado `clock rate` en esa interfaz. Use `show controllers s0/0/0` para verificar cuál es el lado DCE.
+
+       ```shell
+       Router#show controllers s0/0/0
+       Interface Serial0/0/0
+       Hardware is GT96K
+       DCE V.35, clock rate 64000
+       ```
+
+       Si dice `DCE` y no hay `clock rate`, configúrelo:
+
+       ```shell
+       Router(config-if)#clock rate 64000
+       ```
+
+    2. **Interfaz administrativa abajo**: ejecute `no shutdown` en ambos extremos del enlace.
+
+    3. **Dirección IP no asignada**: verifique con `show ip interface brief` que la IP esté asignada en ambos lados.
+
+    El enlace pasará a verde (amarillo parpadeante primero) una vez que tanto la capa física como el protocolo estén activos.
+  </Accordion>
+</AccordionGroup>

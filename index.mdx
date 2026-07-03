@@ -1,20 +1,51 @@
 ---
-title: "Introduction"
-description: "Welcome to your project"
+title: "Redes de Datos 2026-1 — UCaldas"
+sidebarTitle: "Inicio"
+description: "Recursos académicos del curso Redes de Datos 2026-1 de la Universidad de Caldas: teoría, prácticas, laboratorios y referencia de comandos Cisco IOS."
 ---
 
-Write a short description of your product here. What it does, who it's for, and what they can accomplish with it.
+Bienvenido al sitio de documentación del curso **Redes de Datos 2026-1** de la Universidad de Caldas. Aquí encontrarás la teoría central del curso (VLANs, NAT, ACLs), guías paso a paso de las prácticas con Cisco Packet Tracer, los archivos de simulación descargables y una referencia completa de comandos Cisco IOS.
 
-<Tip>
-  Ready to make this your own? Start by editing this page. Update your `docs.json` file to customize your site. Then fill out the [Quickstart](/quickstart) page.
-</Tip>
+<CardGroup cols={2}>
+  <Card title="Introducción" icon="network-wired" href="/introduction">
+    Conoce los objetivos del curso, la estructura del repositorio y los prerrequisitos para comenzar.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Configura tu entorno con Cisco Packet Tracer y abre tu primera simulación en minutos.
+  </Card>
+  <Card title="Teoría" icon="book-open" href="/teoria/fundamentos-redes">
+    Fundamentos de redes, VLANs, NAT y ACLs explicados con ejemplos de configuración reales.
+  </Card>
+  <Card title="Prácticas" icon="flask" href="/practicas/practica-1">
+    Guías de las prácticas del curso, incluyendo interconexión de LANs y configuración de dispositivos.
+  </Card>
+  <Card title="Referencia IOS" icon="terminal" href="/referencia/comandos-basicos">
+    Referencia completa de comandos Cisco IOS organizados por categoría: interfaces, routing, VLANs, ACL y NAT.
+  </Card>
+  <Card title="Recursos" icon="folder-open" href="/referencia/packet-tracer-archivos">
+    Archivos de simulación .pkt y .pka listos para descargar y abrir en Cisco Packet Tracer.
+  </Card>
+</CardGroup>
 
-<Card title="Quickstart" icon="rocket" href="/quickstart">
-  This card links to the quickstart page in your project.
-</Card>
-<Card title="Components" icon="puzzle-piece" href="https://mintlify.com/docs/components">
-  Add cards, callouts, steps, tabs, and more to design and structure your pages.
-</Card>
-<Card title="Settings" icon="gear" href="https://mintlify.com/docs/organize/settings">
-  Set your site name, branding, and navigation in the `docs.json` file.
-</Card>
+## Contenidos del curso
+
+El curso cubre los siguientes módulos principales:
+
+<Steps>
+  <Step title="Fundamentos de Redes">
+    Revisa los modelos OSI y TCP/IP, direccionamiento IPv4, subnetting y enrutamiento estático antes de avanzar a los temas de configuración.
+  </Step>
+  <Step title="VLANs y Switching">
+    Aprende a segmentar redes con VLANs, configurar puertos de acceso y trunk, y verificar la conectividad en switches Cisco.
+  </Step>
+  <Step title="NAT y Acceso a Internet">
+    Configura NAT estático, dinámico y PAT (NAT con sobrecarga) para permitir que redes privadas accedan a Internet.
+  </Step>
+  <Step title="ACLs y Seguridad">
+    Implementa listas de control de acceso estándar y extendidas para filtrar tráfico y aplicar políticas de seguridad básica.
+  </Step>
+</Steps>
+
+<Note>
+  Todos los archivos de simulación (`.pkt`, `.pka`) requieren **Cisco Packet Tracer 8.x** o superior. Descárgalo gratuitamente desde [Cisco Networking Academy](https://www.netacad.com/courses/packet-tracer).
+</Note>

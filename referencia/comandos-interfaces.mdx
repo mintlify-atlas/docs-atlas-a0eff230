@@ -1,0 +1,114 @@
+---
+title: "Configuración de Interfaces en Cisco IOS: FastEthernet y Serial"
+sidebarTitle: "Interfaces"
+description: "Comandos para configurar interfaces FastEthernet y Serial en routers Cisco: dirección IP, activación, clock rate, subinterfaces y verificación."
+---
+
+Los routers Cisco utilizados en el curso (modelo **1841** con IOS 12.4) cuentan con interfaces de distintos tipos: **FastEthernet** para conexión a redes LAN y switches, e interfaces **Serial** para enlaces WAN punto a punto. Cada interfaz debe configurarse con dirección IP y activarse manualmente antes de funcionar.
+
+---
+
+## FastEthernet / GigabitEthernet
+
+Configuración estándar de una interfaz FastEthernet tal como aparece en la Práctica 1 del curso (router RTY):
+
+```shell
+interface FastEthernet0/0
+ ip address 192.169.4.1 255.255.255.128
+ duplex auto
+ speed auto
+ no shutdown
+```
+
+---
+
+## Interfaces Serial
+
+Las interfaces Serial requieren configuración adicional en el lado **DCE** del cable. El lado DCE debe proveer la señal de reloj (`clock rate`) para que el enlace funcione.
+
+```shell
+interface Serial0/1/0
+ ip address 10.0.0.2 255.255.255.254
+ clock rate 64000      ! Solo en el lado DCE
+ no shutdown
+```
+
+<Warning>
+Las interfaces Serial **no levantarán** si el lado DCE no tiene configurado `clock rate`. El enlace permanecerá en estado `down/down` aunque ambos extremos tengan IP y `no shutdown`. Verifica siempre con `show controllers` cuál lado es DCE.
+</Warning>
+
+---
+
+## Verificar DCE vs DTE
+
+Usa `show controllers` para determinar si la interfaz es DCE (debe configurar `clock rate`) o DTE (recibe el reloj del otro extremo):
+
+```shell
+show controllers s0/1/0
+```
+
+Salidas posibles de la Práctica 1:
+
+```
+! Lado DCE — debe configurar clock rate:
+DCE V.35, clock rate 64000
+
+! Lado DTE — recibe el reloj del DCE:
+DTE V.35 TX and RX clocks detected.
+
+! Sin cable conectado:
+No serial cable attached
+```
+
+---
+
+## Subinterfaces (Router-on-a-Stick con VLANs)
+
+Las subinterfaces permiten que una sola interfaz física maneje tráfico de múltiples VLANs mediante encapsulación **802.1Q**. La interfaz física debe estar activa pero sin dirección IP propia.
+
+```shell
+interface FastEthernet0/0
+ no ip address
+ no shutdown
+
+interface FastEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+
+interface FastEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+```
+
+---
+
+## Comandos de verificación
+
+```shell
+show ip interface brief
+show interfaces FastEthernet0/0
+show interfaces status
+```
+
+Ejemplo de salida real de `show ip interface brief` (Práctica 1, router RTY):
+
+```
+Interface                  IP-Address      OK? Method Status                Protocol
+FastEthernet0/0            192.169.4.1     YES manual up                    up
+FastEthernet0/1            192.169.4.129   YES manual up                    up
+Serial0/1/0                10.0.0.2        YES manual up                    up
+Serial0/1/1                unassigned      YES unset  administratively down down
+```
+
+---
+
+## Apagar una interfaz
+
+```shell
+interface FastEthernet0/1
+ shutdown
+```
+
+<Tip>
+Todas las interfaces de un router Cisco están **administrativamente apagadas** por defecto (estado `administratively down`). Siempre es necesario ejecutar `no shutdown` para activarlas. Sin este comando, la interfaz no transmitirá tráfico aunque tenga dirección IP configurada.
+</Tip>

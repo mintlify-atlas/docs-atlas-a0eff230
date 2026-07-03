@@ -1,47 +1,148 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Comenzar con Redes de Datos 2026-1"
+sidebarTitle: "Quickstart"
+description: "Instala Cisco Packet Tracer, descarga los archivos de simulación y configura tu primer router en menos de 10 minutos."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+Esta guía te lleva desde cero hasta tener Cisco Packet Tracer instalado, el repositorio del curso descargado y tu primer router configurado con una dirección IP en menos de 10 minutos. Al final podrás abrir las simulaciones de clase, ejecutar comandos reales de Cisco IOS y verificar la conectividad entre dispositivos de red.
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
 
-    ```bash
-    npm install your-package
+  <Step title="Instala Cisco Packet Tracer">
+    Cisco Packet Tracer es el simulador de redes oficial de Cisco Networking Academy y es completamente gratuito.
+
+    1. Ve a [netacad.com](https://www.netacad.com) y crea una cuenta gratuita con tu correo institucional.
+    2. Una vez registrado, dirígete a la sección **Resources → Download Packet Tracer**.
+    3. Descarga e instala la versión **8.x o superior** para tu sistema operativo (Windows, Linux o macOS).
+    4. Abre Packet Tracer e inicia sesión con la misma cuenta de Networking Academy.
+
+    <Warning>
+      Los archivos `.pka` del repositorio son **actividades evaluadas** que requieren credenciales específicas proporcionadas por el docente. Sin esas credenciales, los archivos `.pka` no se abrirán correctamente. Los archivos `.pkt` (simulaciones libres) se pueden abrir sin restricciones.
+    </Warning>
+  </Step>
+
+  <Step title="Descarga los archivos de simulación">
+    Clona el repositorio del curso para obtener todos los archivos `.pkt`, guías de práctica y notas de clase en tu máquina local.
+
+    ```shell
+    git clone https://github.com/tutosrive/redes-de-datos-2026-1.git
+    ```
+
+    Una vez clonado, los archivos de simulación se encuentran dentro de la carpeta `Packet-Tracer/`:
+
+    ```
+    Packet-Tracer/
+    ├── clase-10-02-2026.pkt                        # Simulación de la clase del 10 de febrero
+    ├── clase-26-02-2026/
+    │   └── simulacion-1.pkt                        # Simulación del 26 de febrero
+    └── from-teacher/
+        ├── 1-Interconexion-Redes.pkt
+        └── simulaciones/
+            ├── RED EJEMPLO.pkt
+            ├── VLANs - Configuración y conectividad.pkt
+            └── VLANs - configuración y conectividad.pka  ← requiere credenciales
+    ```
+
+    Si no tienes Git instalado, puedes descargar el repositorio como archivo ZIP directamente desde GitHub usando el botón **Code → Download ZIP**.
+  </Step>
+
+  <Step title="Abre la simulación de clase">
+    Desde Cisco Packet Tracer, abre uno de los archivos de simulación del curso:
+
+    - **Opción A — Clase del 10 de febrero**: Abre `Packet-Tracer/clase-10-02-2026.pkt`
+    - **Opción B — Clase del 26 de febrero**: Abre `Packet-Tracer/clase-26-02-2026/simulacion-1.pkt`
+
+    En Packet Tracer: **File → Open** y navega hasta el archivo `.pkt` que descargaste. Verás la topología de red con los routers y switches de la clase listos para configurar.
+  </Step>
+
+  <Step title="Configura un router básico">
+    Haz clic sobre cualquier router en la topología, selecciona la pestaña **CLI** y sigue esta secuencia de comandos extraída de la práctica 1 del curso (transcript `practica-1.txt`):
+
+    ```shell
+    ! Entrar al modo de configuración global
+    Router> enable
+    Router# configure terminal
+
+    ! Asignar nombre al router
+    Router(config)# hostname RTY
+
+    ! Configurar la interfaz FastEthernet0/0
+    RTY(config)# interface fa0/0
+    RTY(config-if)# ip address 192.169.4.1 255.255.255.128
+    RTY(config-if)# no shutdown
+    RTY(config-if)# end
+
+    ! Verificar el estado de las interfaces
+    RTY# show ip interface brief
+    ```
+
+    Después de ejecutar `no shutdown`, Packet Tracer mostrará mensajes de línea activa similares a:
+
+    ```
+    %LINK-3-UPDOWN: Interface FastEthernet0/0, changed state to up
+    %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to up
+    ```
+
+    Y la salida de `show ip interface brief` confirmará la dirección asignada:
+
+    ```
+    Interface         IP-Address      OK? Method Status    Protocol
+    FastEthernet0/0   192.169.4.1     YES manual up        up
+    FastEthernet0/1   unassigned      YES unset  admin down down
+    ```
+
+    <Tip>
+      Cuando estás dentro del modo de configuración (`config` o `config-if`), no puedes ejecutar comandos `show` directamente. Usa el prefijo `do` para ejecutarlos sin salir del modo actual, por ejemplo: `do show ip interface brief`. Esto es especialmente útil para verificar cambios en tiempo real mientras configuras.
+    </Tip>
+  </Step>
+
+  <Step title="Verifica la conectividad">
+    Una vez que las interfaces estén activas, verifica la conectividad y las rutas aprendidas con los siguientes comandos desde el modo privilegiado (`#`):
+
+    ```shell
+    ! Probar conectividad ICMP hacia un host de la red
+    RTY# ping 192.169.4.10
+
+    ! Ver la tabla de enrutamiento completa
+    RTY# show ip route
+
+    ! Ver un resumen del estado de todas las interfaces
+    RTY# show ip interface brief
+    ```
+
+    Una respuesta exitosa de `ping` mostrará cinco signos de exclamación:
+
+    ```
+    Sending 5, 100-byte ICMP Echos to 192.169.4.10, timeout is 2 seconds:
+    !!!!!
+    Success rate is 100 percent (5/5), round-trip min/avg/max = 4/4/4 ms
+    ```
+
+    La tabla de rutas mostrará las redes conectadas directamente con el código `C`:
+
+    ```
+    C    192.169.4.0/25 is directly connected, FastEthernet0/0
+    C    192.169.4.128/27 is directly connected, FastEthernet0/1
     ```
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
 
-    ```bash
-    your-cli init
-    ```
-  </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
-
-    ```bash
-    your-cli start
-    ```
-  </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## Próximos pasos
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+<CardGroup cols={2}>
+  <Card
+    title="Práctica 1: Interconexión de Redes"
+    icon="circle-nodes"
+    href="/practicas/practica-1"
+  >
+    Guía completa de la primera práctica: interconexión de múltiples LANs con routers Cisco 1841 y rutas estáticas.
+  </Card>
+  <Card
+    title="Fundamentos de Redes"
+    icon="book-open"
+    href="/teoria/fundamentos-redes"
+  >
+    Repasa el modelo TCP/IP, subnetting IPv4 y VLSM antes de avanzar a VLANs y NAT.
+  </Card>
+</CardGroup>

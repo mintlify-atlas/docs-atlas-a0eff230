@@ -1,0 +1,275 @@
+---
+title: "Práctica 1: Interconexión de Redes con Múltiples LANs"
+sidebarTitle: "Práctica 1"
+description: "Guía de la Práctica 1: configura routers Cisco para interconectar múltiples redes LAN usando direccionamiento IPv4, rutas estáticas e interfaces seriales."
+---
+
+El objetivo de esta práctica es interconectar múltiples redes de área local (LANs) usando dos routers Cisco reales: **RTY** y **RTX**, conectados entre sí mediante un enlace serial (WAN). Cada router tiene dos interfaces FastEthernet que dan servicio a sus LANs locales y una interfaz Serial que forma el enlace punto a punto entre ambos equipos. Al finalizar, el estudiante debe ser capaz de configurar interfaces, asignar direcciones IPv4 con máscaras en notación decimal punteada, verificar el estado de las interfaces y agregar rutas estáticas para lograr conectividad extremo a extremo.
+
+<Note>
+  La guía en PDF de esta práctica (**Práctica 1: Interconexión de redes con múltiples LANs.pdf**) está disponible en la carpeta `Practicas/practica1/` del repositorio del curso.
+</Note>
+
+---
+
+## Topología
+
+La red de esta práctica está compuesta por dos routers Cisco 1841 interconectados a través de un enlace serial V.35 (DCE/DTE).
+
+| Dispositivo | Interfaz         | Dirección IP    | Máscara           | Red              |
+|-------------|------------------|-----------------|-------------------|------------------|
+| RTY         | FastEthernet0/0  | 192.169.4.1     | 255.255.255.128   | 192.169.4.0/25   |
+| RTY         | FastEthernet0/1  | 192.169.4.129   | 255.255.255.224   | 192.169.4.128/27 |
+| RTY         | Serial0/1/0      | 10.0.0.2        | 255.255.255.254   | 10.0.0.0/31      |
+| RTX         | Serial0/0/0      | 10.0.0.1        | 255.255.255.254   | 10.0.0.0/31      |
+| RTX         | FastEthernet0/0  | —               | —                 | 192.169.1.128/26 |
+| RTX         | FastEthernet0/1  | —               | —                 | 192.169.1.224/28 |
+
+El enlace serial conecta `RTY Serial0/1/0` (lado **DCE**, genera clock) con `RTX Serial0/0/0` (lado **DTE**). El vecino RTX fue verificado con `show cdp neighbors`: aparece como `CISCO1941` en el puerto `Ser 0/0/0`.
+
+---
+
+## Configuración paso a paso
+
+Los siguientes pasos corresponden a la configuración realizada en el router **RTY** durante la sesión de práctica real (log de consola Cisco IOS Software 12.4).
+
+<Steps>
+  <Step title="Ingresar al modo privilegiado y acceder a la configuración global">
+    Desde el prompt de usuario, escale al modo EXEC privilegiado y luego entre a la configuración global:
+
+    ```shell
+    Router>ena
+    Router#conf t
+    Enter configuration commands, one per line.  End with CNTL/Z.
+    Router(config)#
+    ```
+
+    <Warning>
+      El comando `hostname` y todos los demás comandos de configuración **solo funcionan dentro de `configure terminal`**. Intentar ejecutarlo directamente en el modo privilegiado produce un error:
+
+      ```shell
+      Router#hostname RTY
+              ^
+      % Invalid input detected at '^' marker.
+      ```
+    </Warning>
+  </Step>
+
+  <Step title="Configurar el hostname del router">
+    Asigne el nombre **RTY** al router:
+
+    ```shell
+    Router(config)#hostname RTY
+    RTY(config)#
+    ```
+
+    El prompt cambia inmediatamente para reflejar el nuevo nombre.
+  </Step>
+
+  <Step title="Configurar la interfaz FastEthernet0/0">
+    Ingrese a la interfaz, asigne la dirección IP y habilítela:
+
+    ```shell
+    RTY(config)#int fa0/0
+    RTY(config-if)#ip address 192.169.4.1 255.255.255.128
+    RTY(config-if)#no shut
+    RTY(config-if)#
+    *Jan  1 00:27:12.507: %LINK-3-UPDOWN: Interface FastEthernet0/0, changed state to up
+    *Jan  1 00:27:13.507: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to up
+    ```
+
+    Esta interfaz da acceso a la red **192.169.4.0/25** (hasta 126 hosts).
+  </Step>
+
+  <Step title="Configurar la interfaz FastEthernet0/1">
+    Repita el proceso para la segunda interfaz LAN:
+
+    ```shell
+    RTY(config)#int fa0/1
+    RTY(config-if)#ip address 192.169.4.129 255.255.255.224
+    RTY(config-if)#no shut
+    RTY(config-if)#
+    *Jan  1 00:37:48.815: %LINK-3-UPDOWN: Interface FastEthernet0/1, changed state to up
+    ```
+
+    Esta interfaz da acceso a la red **192.169.4.128/27** (hasta 30 hosts).
+  </Step>
+
+  <Step title="Configurar la interfaz Serial0/1/0 (enlace WAN)">
+    Primero, verifique qué lado del cable serial es este router (DCE o DTE):
+
+    ```shell
+    RTY(config-if)#do sho controllers s0/1/0
+    Interface Serial0/1/0
+    Hardware is GT96K
+    DCE V.35, clock rate 2000000
+    ...
+    ```
+
+    La salida muestra **DCE V.35** → este router es el lado DCE y debe proveer la señal de reloj (`clock rate`). Configure la interfaz:
+
+    ```shell
+    RTY(config)#int s0/1/0
+    RTY(config-if)#ip add 10.0.0.2 255.255.255.254
+    RTY(config-if)#clock rate 64000
+    RTY(config-if)#no shut
+    RTY(config-if)#
+    *Jan  1 01:17:02.411: %LINK-3-UPDOWN: Interface Serial0/1/0, changed state to up
+    *Jan  1 01:17:05.411: %LINEPROTO-5-UPDOWN: Line protocol on Interface Serial0/1/0, changed state to up
+    ```
+
+    <Tip>
+      Use `show controllers s0/1/0` (o `show controllers s 0/1/0`) para verificar si el cable serial conectado a la interfaz es **DCE** o **DTE**. Solo el lado **DCE** necesita configurar `clock rate`. Si la salida muestra `DTE V.35 TX and RX clocks detected`, el router vecino es quien provee el clock y no necesita este comando en su lado.
+
+      - DCE → `clock rate 64000` (o el valor acordado)
+      - DTE → **no** se configura `clock rate`
+    </Tip>
+
+    Hacia el final de la práctica, la sesión de consola mostró también el estado DTE en el mismo puerto (luego de reconectar el cable), confirmando ambas posibilidades:
+
+    ```shell
+    RTY#sh controllers s 0/1/0
+    Interface Serial0/1/0
+    Hardware is GT96K
+    DCE V.35, clock rate 64000
+    ...
+    ```
+
+    ```shell
+    RTY#sh controllers s 0/1/0
+    Interface Serial0/1/0
+    Hardware is GT96K
+    DTE V.35 TX and RX clocks detected.
+    ...
+    ```
+  </Step>
+
+  <Step title="Verificar el estado de todas las interfaces">
+    Desde el modo de configuración global use el prefijo `do` para ejecutar comandos `show`:
+
+    ```shell
+    RTY(config-if)#do sh ip int br
+    Interface                  IP-Address      OK? Method Status                Protocol
+    FastEthernet0/0            192.169.4.1     YES manual up                    up
+    FastEthernet0/1            192.169.4.129   YES manual up                    up
+    Serial0/1/0                10.0.0.2        YES manual up                    up
+    Serial0/1/1                unassigned      YES unset  administratively down down
+    ```
+
+    Las tres interfaces activas deben mostrar `up` en **Status** y `up` en **Protocol**. Si el protocolo de la serial aparece `down` estando la interfaz `up`, verifique el `clock rate` y que el cable esté firmemente conectado.
+  </Step>
+
+  <Step title="Configurar las rutas estáticas hacia las redes de RTX">
+    Para que RTY pueda alcanzar las redes detrás de RTX, agregue rutas estáticas apuntando al siguiente salto `10.0.0.1` (dirección serial de RTX):
+
+    ```shell
+    RTY(config)#ip route 192.169.1.128 255.255.255.192 10.0.0.1
+    RTY(config)#ip route 192.169.1.224 255.255.255.240 10.0.0.1
+    ```
+
+    Verifique las rutas instaladas en la tabla de enrutamiento:
+
+    ```shell
+    RTY#show ip route
+    Codes: C - connected, S - static, R - RIP, M - mobile, B - BGP
+           ...
+
+    Gateway of last resort is not set
+
+         192.169.4.0/24 is variably subnetted, 2 subnets, 2 masks
+    C       192.169.4.0/25 is directly connected, FastEthernet0/0
+    C       192.169.4.128/27 is directly connected, FastEthernet0/1
+         10.0.0.0/31 is subnetted, 1 subnets
+    C       10.0.0.2 is directly connected, Serial0/1/0
+    S    192.169.1.0/24 is directly connected, Serial0/1/0
+    ```
+
+    También puede filtrar solo las rutas estáticas:
+
+    ```shell
+    RTY#sh runn | include ip route
+    ip route 192.169.1.128 255.255.255.192 10.0.0.1
+    ip route 192.169.1.224 255.255.255.240 10.0.0.1
+    ```
+  </Step>
+
+  <Step title="Verificar conectividad extremo a extremo">
+    Haga ping a un host en la red de RTX para confirmar conectividad completa:
+
+    ```shell
+    RTY#ping 192.169.1.130
+
+    Type escape sequence to abort.
+    Sending 5, 100-byte ICMP Echos to 192.169.1.130, timeout is 2 seconds:
+    !!!!!
+    Success rate is 100 percent (5/5), round-trip min/avg/max = 4/4/4 ms
+    ```
+
+    El 100 % de éxito confirma que las rutas estáticas están correctamente configuradas y el enlace serial está operativo.
+  </Step>
+</Steps>
+
+---
+
+## Errores comunes observados en la sesión
+
+Durante la práctica real se registraron varios errores típicos de IOS. Identificarlos ayuda a no repetirlos.
+
+### 1. Ejecutar comandos `show` en modo de configuración sin el prefijo `do`
+
+Cisco IOS **no reconoce** los comandos `show` directamente dentro de `configure terminal`. Se debe anteponer `do`:
+
+```shell
+RTY(config)#show ip int br
+              ^
+% Invalid input detected at '^' marker.
+
+RTY(config)#sho ip int br
+              ^
+% Invalid input detected at '^' marker.
+
+RTY(config)#do sho ip int br   ✓
+Interface                  IP-Address      OK? Method Status                Protocol
+...
+```
+
+### 2. Usar notación CIDR al asignar dirección IP en la interfaz
+
+El comando `ip address` en Cisco IOS requiere la máscara en **notación decimal punteada**, no en formato CIDR (`/xx`):
+
+```shell
+RTY(config-if)#ip add 10.0.0.2/30
+                              ^
+% Invalid input detected at '^' marker.
+
+RTY(config-if)#ip add 10.0.0.2 2555
+                                   ^
+% Invalid input detected at '^' marker.
+
+RTY(config-if)#ip add 10.0.0.2 255.255.255.254   ✓
+```
+
+### 3. Olvidar configurar `clock rate` en el lado DCE del enlace serial
+
+Si el router tiene el cable DCE conectado y no se configura `clock rate`, el enlace serial permanecerá caído a nivel de protocolo (`Protocol: down`). En la práctica se observó:
+
+```shell
+RTY(config-if)#ip add 10.0.0.2 255.255.255.254
+RTY(config-if)#no shut
+RTY(config-if)#do sh ip int br
+Interface                  IP-Address      OK? Method Status                Protocol
+...
+Serial0/1/0                10.0.0.2        YES manual down                  down
+```
+
+Solución: agregar `clock rate 64000` antes de `no shut` en la interfaz DCE.
+
+### 4. Intentar ejecutar `ping` desde el modo de configuración de interfaz sin `do`
+
+```shell
+RTY(config-if)#ping 10.0.0.1
+                ^
+% Invalid input detected at '^' marker.
+
+RTY(config-if)#do ping 10.0.0.1   ✓
+```

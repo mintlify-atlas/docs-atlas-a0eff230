@@ -1,72 +1,80 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Redes de Datos 2026-1",
+  "theme": "maple",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#7c3cec",
+    "light": "#bc97f4"
   },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
+  "favicon": "https://media.brand.dev/ddee60ee-5bd8-48ee-9908-19e049748ecb.svg",
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "type": "github",
+      "href": "https://github.com/tutosrive/redes-de-datos-2026-1"
     }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/tutosrive/redes-de-datos-2026-1"
     }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Inicio",
+        "groups": [
+          {
+            "group": "Introducción",
+            "pages": ["introduction", "quickstart"]
+          },
+          {
+            "group": "Teoría",
+            "pages": [
+              "teoria/fundamentos-redes",
+              "teoria/vlans",
+              "teoria/nat",
+              "teoria/acls"
+            ]
+          },
+          {
+            "group": "Prácticas y Laboratorios",
+            "pages": [
+              "practicas/practica-1",
+              "practicas/packet-tracer-guide",
+              "practicas/simulaciones"
+            ]
+          },
+          {
+            "group": "Tareas",
+            "pages": [
+              "tareas/tarea-2-traceroute"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Referencia",
+        "groups": [
+          {
+            "group": "Comandos Cisco IOS",
+            "pages": [
+              "referencia/comandos-basicos",
+              "referencia/comandos-interfaces",
+              "referencia/comandos-routing",
+              "referencia/comandos-vlans",
+              "referencia/comandos-acl",
+              "referencia/comandos-nat"
+            ]
+          },
+          {
+            "group": "Recursos",
+            "pages": [
+              "referencia/packet-tracer-archivos",
+              "referencia/glosario"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }
